@@ -23,7 +23,6 @@
     "Dashboard": "داشبورد",
     "Profile": "پروفایل",
     "You're logged in!": "وارد شده‌اید!",
-
     "Quick links": "دسترسی سریع",
     "Categories": "دسته‌بندی‌ها",
     "SAVEPOINT": "سیوپوینت",
@@ -31,7 +30,6 @@
     "All rights reserved.": "تمامی حقوق محفوظ است.",
     "Built with Laravel, Tailwind CSS and a lot of coffee.": "ساخته‌شده با Laravel، Tailwind CSS و کلی قهوه.",
     "SAVEPOINT is an independent gaming magazine and community: reviews, deep dives and news from the games we love.": "سیوپوینت یک مجله و انجمن مستقل گیم است: نقد، تحلیل عمیق و اخبار بازی‌هایی که دوستشان داریم.",
-
     "Independent gaming magazine": "مجله‌ی مستقل گیم",
     "Every game tells a story.": "هر بازی یک داستان دارد.",
     "We write it down.": "ما آن را می‌نویسیم.",
@@ -42,7 +40,6 @@
     "What happened this week.": "آنچه این هفته در دنیای گیم گذشت.",
     "Talk games with other players.": "با بازیکن‌های دیگر درباره‌ی بازی‌ها صحبت کنید.",
     "This section is being built. Check back soon.": "این بخش در حال ساخت است. به‌زودی برگردید.",
-
     "Name": "نام",
     "Username": "نام کاربری",
     "Email": "ایمیل",
@@ -56,5 +53,8 @@
     "Confirm": "تأیید",
     "Save": "ذخیره",
     "Saved.": "ذخیره شد.",
-    "Cancel": "انصراف"
+    "Cancel": "انصراف",
+    "Games": "بازی‌ها",
+    "Games we cover": "بازی‌هایی که پوشش می‌دهیم",
+    "Release date TBA": "تاریخ انتشار هنوز اعلام نشده"
 }

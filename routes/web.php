@@ -43,3 +43,5 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/games', [\App\Http\Controllers\GameController::class, 'index'])->name('games');

@@ -3,6 +3,7 @@
         ['label' => __('Home'), 'href' => route('home'), 'active' => request()->routeIs('home')],
         ['label' => __('Articles'), 'href' => url('/articles'), 'active' => request()->is('articles*')],
         ['label' => __('Reviews'), 'href' => url('/reviews'), 'active' => request()->is('reviews*')],
+        ['label' => __('Games'), 'href' => url('/games'), 'active' => request()->is('games*')],
         ['label' => __('Gaming News'), 'href' => url('/news'), 'active' => request()->is('news*')],
         ['label' => __('Community'), 'href' => url('/community'), 'active' => request()->is('community*')],
         ['label' => __('Polls'), 'href' => url('/polls'), 'active' => request()->is('polls*')],
