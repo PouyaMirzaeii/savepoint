@@ -1,30 +1,29 @@
+@php($isRtl = in_array(app()->getLocale(), config('savepoint.rtl_locales'), true))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ $isRtl ? 'rtl' : 'ltr' }}" class="dark">
     <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @include('layouts.head', ['title' => null])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+    <body class="min-h-screen bg-bg font-sans text-ink antialiased">
+        <div class="hero-glow relative flex min-h-screen flex-col items-center justify-center px-4 py-12">
+            <div class="absolute end-4 top-4 flex items-center gap-1">
+                <x-site.locale-switch />
+                <x-site.theme-toggle />
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <a href="{{ route('home') }}" class="transition hover:opacity-90" aria-label="{{ config('savepoint.name') }}">
+                <x-site.logo size="lg" />
+            </a>
+
+            <div class="mt-8 w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
                 {{ $slot }}
             </div>
+
+            <a href="{{ route('home') }}" class="mt-6 text-sm text-muted transition hover:text-ink">
+                {{ __('Back to home') }}
+            </a>
         </div>
+
+        <x-site.toast />
     </body>
 </html>
