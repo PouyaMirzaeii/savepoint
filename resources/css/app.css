@@ -149,3 +149,49 @@
 .dark .hover\:text-gray-900:hover {
     color: rgb(var(--c-ink));
 }
+
+@layer components {
+    .article-body { @apply text-base leading-9 text-ink/90; }
+    .article-body > * + * { @apply mt-5; }
+    .article-body h2 { @apply mt-10 font-display text-2xl font-bold text-ink; }
+    .article-body h3 { @apply mt-8 font-display text-xl font-semibold text-ink; }
+    .article-body a { @apply text-accent underline underline-offset-4; }
+    .article-body ul { @apply list-disc ps-6; }
+    .article-body ol { @apply list-decimal ps-6; }
+    .article-body li + li { @apply mt-2; }
+    .article-body blockquote { @apply border-s-4 border-accent bg-surface-2/60 px-5 py-3 text-muted; }
+    .article-body img { @apply rounded-xl; }
+}
+
+@layer components {
+    .game-card {
+        position: relative;
+        overflow: hidden;
+        transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .3s ease;
+        will-change: transform;
+    }
+    .game-card:hover {
+        transform: translateY(-10px) rotate(-1deg) scale(1.025);
+        box-shadow: 0 24px 48px -20px rgb(var(--c-accent) / .55);
+        border-color: rgb(var(--c-accent) / .7);
+    }
+    .game-card img {
+        transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+    }
+    .game-card:hover img {
+        transform: scale(1.12);
+        filter: brightness(1.1) saturate(1.15);
+    }
+    .game-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .16) 50%, transparent 65%);
+        transform: translateX(-120%);
+        transition: transform .9s ease;
+    }
+    .game-card:hover::after {
+        transform: translateX(120%);
+    }
+}

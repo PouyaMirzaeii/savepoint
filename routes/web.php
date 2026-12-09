@@ -3,7 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home')->name('home');
+Route::get("/", App\Http\Controllers\HomeController::class)->name("home");
 
 // Language switch (fa | en), remembered in the session
 Route::get('/locale/{locale}', function (string $locale) {
@@ -18,7 +18,6 @@ Route::get('/locale/{locale}', function (string $locale) {
 | Each is replaced by a real controller in Phase 3/4; delete this loop then.
 */
 foreach ([
-    'articles' => 'Articles',
     'reviews' => 'Reviews',
     'news' => 'Gaming News',
     'community' => 'Community',
@@ -45,3 +44,7 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/auth.php';
 
 Route::get('/games', [\App\Http\Controllers\GameController::class, 'index'])->name('games');
+
+Route::get('/articles', [\App\Http\Controllers\ArticleController::class, 'index'])->name('articles');
+Route::get('/articles/{slug}', [\App\Http\Controllers\ArticleController::class, 'show'])->name('articles.show');
+Route::get('/category/{category:slug}', fn (\App\Models\Category $category) => redirect()->route('articles', ['category' => $category->slug]))->name('category');

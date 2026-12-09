@@ -5,7 +5,7 @@
 
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($games as $game)
-                <article class="overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition hover:-translate-y-0.5 hover:border-accent/50">
+                <article class="game-card group rounded-2xl border border-line bg-surface shadow-card">
                     <div class="aspect-[460/215] w-full bg-accent/10">
                         @if ($game->cover_image)
                             <img src="{{ asset('storage/'.$game->cover_image) }}" alt="{{ $game->title }}"
