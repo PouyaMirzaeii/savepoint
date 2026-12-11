@@ -11,7 +11,21 @@ A Persian-language **game magazine** built with Laravel: long-form articles, gam
 
 ## Screenshots
 
-_Screenshots coming soon._
+### Home
+![Home](docs/screenshots/home.png)
+
+### Article page
+![Article page](docs/screenshots/article.png)
+
+### Reader opinions
+![Reader opinions](docs/screenshots/opinions.png)
+
+### Game catalogue
+![Game catalogue](docs/screenshots/games.png)
+
+### News
+![News](docs/screenshots/news.png)
+
 
 ## Features
 
