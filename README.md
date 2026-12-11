@@ -70,6 +70,7 @@ Download these files from the [v1.0.0 release](https://github.com/PouyaMirzaeii/
 `savepoint-demo.sql` (database), `savepoint-media.zip` (images and clips) and, optionally, `savepoint-trailers.zip` (trailers, ~590 MB).
 
 ```bash
+# On Fedora/MariaDB use "sudo mariadb" instead of "mysql -u root -p"
 mysql -u root -p -e "CREATE DATABASE savepoint CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 mysql -u root -p savepoint < savepoint-demo.sql      # instead of php artisan migrate
 unzip savepoint-media.zip -d storage/app/public
