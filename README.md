@@ -36,7 +36,9 @@ cd savepoint
 composer install
 cp .env.example .env
 php artisan key:generate
-# set your database credentials in .env, then:
+# create an empty database first, e.g.:
+#   mysql -u root -p -e "CREATE DATABASE savepoint CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+# then set DB_USERNAME / DB_PASSWORD in .env (MariaDB/MySQL is required, SQLite is not supported):
 php artisan migrate
 php artisan storage:link
 npm install
