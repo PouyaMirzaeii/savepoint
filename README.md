@@ -1,22 +1,34 @@
 # SAVEPOINT
 
-وبلاگ و مگزین گیمینگ فارسی (مقالات، اخبار، نقد و بررسی، نظر مخاطبان) ساخته‌شده با **Laravel**، پروژه‌ی درس «پروژه نرم‌افزار» (مهندسی کامپیوتر).
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4+-777BB4?logo=php&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-A Persian game-magazine web app built with Laravel: articles, news, reviews, per-game reader comments, trailer player, dark/light theme.
+A Persian-language **game magazine** built with Laravel: long-form articles, gaming news, reviews, a game catalogue, reader opinions, and a custom trailer player. University project for the *Software Project* course (Computer Engineering).
 
-## امکانات / Features
+> نسخه‌ی فارسی: [README.fa.md](README.fa.md)
 
-- مقاله‌ها و اخبار با فهرست مطالب خودکار، بخش اسپویل بازشونده و زمان مطالعه
-- صفحه‌ی «نظر مخاطبان» با کارت‌های رنگی و پخش کلیپ بازی روی هاور
-- بخش دیدگاه و پاسخ تو‌در‌تو برای هر مقاله
-- پخش‌کننده‌ی تریلر با سرعت پخش، تغییر اندازه، دانلود و زیرنویس فارسی
-- چندزبانه (فارسی / English) و تم تیره و روشن
+## Screenshots
 
-## نیازمندی‌ها / Requirements
+<!-- SCREENSHOTS -->
 
-PHP 8.4+ ، Composer ، Node.js 20+ ، MariaDB/MySQL
+## Features
 
-## نصب و اجرا / Setup
+- **Articles & news** with auto-generated table of contents, estimated reading time, and collapsible **spoiler sections** (story summary first, full story on click)
+- **Game catalogue** with covers, tags and per-game pages
+- **Reader opinions** page: comments grouped per game as colourful cards; hover plays a short game clip
+- **Comments** with nested replies, likes and bookmarks
+- **Trailer player**: playback speed, resizable player, download, Persian subtitles (WebVTT)
+- **RTL-first UI** (Persian / English), dark and light themes
+
+## Tech stack
+
+Laravel 13 · PHP 8.4 · Blade · Alpine.js · Tailwind CSS 3 · Vite · MariaDB/MySQL
+
+## Getting started
+
+Requirements: PHP 8.4+, Composer, Node.js 20+, MariaDB or MySQL.
 
 ```bash
 git clone https://github.com/PouyaMirzaeii/savepoint.git
@@ -24,7 +36,7 @@ cd savepoint
 composer install
 cp .env.example .env
 php artisan key:generate
-# تنظیمات دیتابیس را در .env وارد کنید، سپس:
+# set your database credentials in .env, then:
 php artisan migrate
 php artisan storage:link
 npm install
@@ -32,14 +44,25 @@ npm run build
 php artisan serve        # http://localhost:8000
 ```
 
-> هشدار: قبل از اجرای `php artisan db:seed` از دیتابیس بکاپ بگیرید؛ سیدر مقاله‌ها را بازنویسی می‌کند.
+> **Warning:** back up your database before running `php artisan db:seed`; the seeders overwrite article content.
 
-متن مقاله‌های بلند در `database/content/articles/` است.
+Long-form article sources live in `database/content/articles/`.
 
-## فایل‌های رسانه‌ای
+## Media files
 
-تصاویر، کلیپ‌ها و تریلرها (`storage/app/public`) به‌خاطر حجم در مخزن نیستند. تریلرها با `yt-dlp` دانلود و در `storage/app/public/trailers/<slug>.mp4` گذاشته می‌شوند؛ زیرنویس فارسی کنارشان به نام `<slug>.fa.vtt`.
+Images, hover clips and trailers (`storage/app/public`) are **not** in the repository because of their size.
+Trailers are downloaded with `yt-dlp` into `storage/app/public/trailers/<slug>.mp4`; Persian subtitles go next to them as `<slug>.fa.vtt`.
 
-## فناوری‌ها
+## Project structure
 
-Laravel · Blade · Alpine.js · Tailwind CSS · Vite · MariaDB
+```
+app/Http/Controllers/     controllers (articles, opinions, comments, ...)
+resources/views/          Blade views and components
+database/migrations/      schema
+database/content/         long-form article sources (HTML)
+public/images/            site and article images
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
