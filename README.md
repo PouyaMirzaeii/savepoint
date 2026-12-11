@@ -64,6 +64,21 @@ php artisan serve        # http://localhost:8000
 
 Long-form article sources live in `database/content/articles/`.
 
+## Quick demo (sample data)
+
+Download these files from the [v1.0.0 release](https://github.com/PouyaMirzaeii/savepoint/releases/tag/v1.0.0):
+`savepoint-demo.sql` (database), `savepoint-media.zip` (images and clips) and, optionally, `savepoint-trailers.zip` (trailers, ~590 MB).
+
+```bash
+mysql -u root -p -e "CREATE DATABASE savepoint CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p savepoint < savepoint-demo.sql      # instead of php artisan migrate
+unzip savepoint-media.zip -d storage/app/public
+unzip savepoint-trailers.zip -d storage/app/public   # optional
+php artisan serve
+```
+
+Demo login: `user1@example.test` / `password`. You can also register new accounts.
+
 ## Media files
 
 Images, hover clips and trailers (`storage/app/public`) are **not** in the repository because of their size.
