@@ -11,7 +11,7 @@ A Persian-language **game magazine** built with Laravel: long-form articles, gam
 
 ## Screenshots
 
-<!-- SCREENSHOTS -->
+_Screenshots coming soon._
 
 ## Features
 
