@@ -1,0 +1,127 @@
+<x-app-layout :title="$article->title">
+    @php $img = $article->cover_image ?: $article->game?->cover_image; @endphp
+
+    <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <header>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+                <a href="{{ route('category', $article->category->slug) }}" class="font-semibold"
+                   style="color: {{ $article->category->color }}">{{ $article->category->name }}</a>
+                <span class="text-muted">{{ $article->published_at->translatedFormat('j F Y') }}</span>
+                <span class="text-muted">· {{ __(':n min read', ['n' => $article->reading_time]) }}</span>
+            </div>
+
+            <h1 class="mt-4 font-display text-3xl font-bold leading-[1.5] sm:text-4xl">{{ $article->title }}</h1>
+
+            @if ($article->subtitle)
+                <p class="mt-3 text-lg text-muted">{{ $article->subtitle }}</p>
+            @endif
+
+            <p class="mt-5 text-sm text-muted">
+                {{ __('By') }} <span class="font-medium text-ink">{{ $article->author->name }}</span>
+                @if ($article->game) · <span dir="auto">{{ $article->game->title }}</span> @endif
+            </p>
+        </header>
+
+        @if ($img)
+            <img src="{{ asset('storage/'.$img) }}" alt="{{ $article->title }}"
+                 class="mt-8 w-full rounded-2xl border border-line object-cover">
+        @endif
+
+        
+<nav id="article-toc" class="article-toc mt-10" hidden aria-label="فهرست مطالب">
+    <h2>در این مقاله می‌خوانید</h2>
+    <ul id="article-toc-list"></ul>
+</nav>
+
+<div id="article-content" class="article-body mt-10">{!! $article->content !!}</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const article = document.getElementById('article-content');
+    const toc = document.getElementById('article-toc');
+    const list = document.getElementById('article-toc-list');
+
+    if (!article || !toc || !list) return;
+
+    const headings = article.querySelectorAll('h2, h3');
+    if (!headings.length) return;
+
+    const usedIds = new Set();
+
+    headings.forEach((heading, index) => {
+        const base = heading.textContent.trim()
+            .toLowerCase()
+            .normalize('NFKC')
+            .replace(/[^\p{L}\p{N}]+/gu, '-')
+            .replace(/^-|-$/g, '') || `section-${index + 1}`;
+
+        let id = base;
+        let suffix = 2;
+
+        while (usedIds.has(id) || document.getElementById(id)) {
+            id = `${base}-${suffix++}`;
+        }
+
+        usedIds.add(id);
+        heading.id = id;
+
+        const item = document.createElement('li');
+        if (heading.tagName === 'H3') item.classList.add('toc-subitem');
+
+        const link = document.createElement('a');
+        link.href = `#${id}`;
+        link.textContent = heading.textContent.trim();
+
+        item.appendChild(link);
+        list.appendChild(item);
+    });
+
+    toc.hidden = false;
+});
+</script>
+
+
+        @if ($article->tags->isNotEmpty())
+            <div class="mt-10 flex flex-wrap gap-2">
+                @foreach ($article->tags as $tag)
+                    <span class="rounded-full border border-line px-3 py-1 text-xs text-muted">#{{ $tag->name }}</span>
+                @endforeach
+            </div>
+        @endif
+
+        @include('articles._review')
+
+        @include('articles._actions')
+
+
+        @if ($previous || $next)
+            <nav class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+                @if ($previous)
+                    <a href="{{ route('articles.show', $previous->slug) }}" class="rounded-xl border border-line p-4 transition hover:border-accent/60">
+                        <span class="text-xs text-muted">{{ __('Previous article') }}</span>
+                        <span class="mt-1 block text-sm font-semibold">{{ $previous->title }}</span>
+                    </a>
+                @endif
+                @if ($next)
+                    <a href="{{ route('articles.show', $next->slug) }}" class="rounded-xl border border-line p-4 transition hover:border-accent/60 sm:col-start-2">
+                        <span class="text-xs text-muted">{{ __('Next article') }}</span>
+                        <span class="mt-1 block text-sm font-semibold">{{ $next->title }}</span>
+                    </a>
+                @endif
+            </nav>
+        @endif
+    </article>
+
+    @include('articles._comments')
+
+    @if ($related->isNotEmpty())
+        <section class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+            <h2 class="font-display text-2xl font-bold">{{ __('Related articles') }}</h2>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($related as $item)
+                    <x-site.article-card :article="$item" />
+                @endforeach
+            </div>
+        </section>
+    @endif
+</x-app-layout>

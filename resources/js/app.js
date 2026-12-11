@@ -107,3 +107,19 @@ if (document.readyState === 'loading') {
 } else {
     renderIcons();
 }
+
+/* Discord has no public link by username, so copy it instead */
+document.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-discord]');
+    if (!link) return;
+    event.preventDefault();
+
+    const user = link.dataset.discord;
+    const show = () => window.toast(`آیدی دیسکورد: ${user}`, 'info');
+
+    if (!navigator.clipboard) return show();
+    navigator.clipboard.writeText(user).then(
+        () => window.toast(`آیدی ${user} کپی شد. تو دیسکورد از Add Friend اضافه‌ام کن.`),
+        show,
+    );
+});

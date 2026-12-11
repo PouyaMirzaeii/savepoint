@@ -49,7 +49,7 @@
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="flex items-end justify-between">
             <h2 class="font-display text-2xl font-bold">{{ __('Latest articles') }}</h2>
-            <a href="{{ route('articles') }}" class="text-sm text-accent hover:underline">{{ __('View all') }}</a>
+            <a href="{{ route('articles') }}" class="view-all">{{ __('View all') }}</a>
         </div>
 
         <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -100,7 +100,7 @@
         <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
             <div class="flex items-end justify-between">
                 <h2 class="font-display text-2xl font-bold">{{ __('Games we cover') }}</h2>
-                <a href="{{ route('games') }}" class="text-sm text-accent hover:underline">{{ __('View all') }}</a>
+                <a href="{{ route('games') }}" class="view-all">{{ __('View all') }}</a>
             </div>
 
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

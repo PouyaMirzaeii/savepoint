@@ -25,3 +25,13 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+.env.*
+!.env.example
+/storage/app/public/*
+!/storage/app/public/.gitignore
+*.mp4
+*.webm
+*.mkv
+.vscode/
+.idea/

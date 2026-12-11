@@ -23,17 +23,9 @@
         </a>
 
         {{-- Desktop navigation --}}
-        <nav class="hidden h-full items-center gap-1 xl:flex" aria-label="{{ __('Main navigation') }}">
+        <nav class="nav-box hidden items-center xl:ms-auto xl:flex" aria-label="{{ __('Main navigation') }}">
             @foreach ($links as $link)
-                <a href="{{ $link['href'] }}"
-                   @if ($link['active']) aria-current="page" @endif
-                   class="relative flex h-full items-center px-3 text-sm font-medium transition-colors duration-200
-                          after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-center after:rounded-full after:bg-accent after:transition-transform after:duration-300
-                          {{ $link['active']
-                                ? 'text-ink after:scale-x-100'
-                                : 'text-muted hover:text-ink after:scale-x-0 hover:after:scale-x-50' }}">
-                    {{ $link['label'] }}
-                </a>
+                <a href="{{ $link['href'] }}" class="nav-item" @if ($link['active']) aria-current="page" @endif>{{ $link['label'] }}</a>
             @endforeach
         </nav>
 
@@ -90,6 +82,9 @@
                             <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">
                                 <i data-lucide="layout-dashboard" class="h-4 w-4 text-muted"></i>{{ __('Dashboard') }}
                             </a>
+                            @if (auth()->user()->canAccessDashboard())
+                            <a href="{{ route('admin.articles.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">{{ __('Manage articles') }}</a>
+                            @endif
                             <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">
                                 <i data-lucide="settings" class="h-4 w-4 text-muted"></i>{{ __('Profile') }}
                             </a>

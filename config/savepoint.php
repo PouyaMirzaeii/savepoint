@@ -16,9 +16,8 @@ return [
     | override them from .env (SOCIAL_GITHUB=..., etc.).
     */
     'social' => [
-        'github' => env('SOCIAL_GITHUB', 'https://github.com/'),
-        'instagram' => env('SOCIAL_INSTAGRAM', 'https://instagram.com/'),
-        'telegram' => env('SOCIAL_TELEGRAM', 'https://t.me/'),
-        'discord' => env('SOCIAL_DISCORD', 'https://discord.com/'),
+        'telegram' => 'https://t.me/pmzDx',
+        'github' => 'https://github.com/PouyaMirzaeii',
+        'discord' => 'paatrosaction',
     ],
 ];

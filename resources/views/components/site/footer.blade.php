@@ -21,14 +21,6 @@
         [__('Privacy Policy'), route('privacy')],
         [__('Terms of Service'), route('terms')],
     ];
-
-    $social = config('savepoint.social');
-    $socials = [
-        ['GitHub', $social['github'], 'code-xml'],
-        ['Instagram', $social['instagram'], 'camera'],
-        ['Telegram', $social['telegram'], 'send'],
-        ['Discord', $social['discord'], 'message-circle'],
-    ];
 @endphp
 
 <footer class="mt-24 border-t border-line bg-surface/40">
@@ -43,16 +35,7 @@
 
                 <div class="mt-6">
                     <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">{{ __('Follow us') }}</p>
-                    <ul class="flex flex-wrap gap-2">
-                        @foreach ($socials as [$name, $url, $icon])
-                            <li>
-                                <a href="{{ $url }}" target="_blank" rel="noopener noreferrer"
-                                   class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-accent/60 hover:text-accent">
-                                    <i data-lucide="{{ $icon }}" class="h-3.5 w-3.5"></i>{{ $name }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
+                    <x-site.social-links />
                 </div>
             </div>
 

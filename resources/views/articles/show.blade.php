@@ -1,7 +1,7 @@
 <x-app-layout :title="$article->title">
     @php $img = $article->cover_image ?: $article->game?->cover_image; @endphp
 
-    <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <article class="article-panel mx-auto max-w-4xl px-5 py-8 sm:px-12 sm:py-12">
         <header>
             <div class="flex flex-wrap items-center gap-3 text-xs">
                 <a href="{{ route('category', $article->category->slug) }}" class="font-semibold"
@@ -27,7 +27,106 @@
                  class="mt-8 w-full rounded-2xl border border-line object-cover">
         @endif
 
-        <div class="article-body mt-10">{!! $article->content !!}</div>
+        
+<nav id="article-toc" class="article-toc mt-10" hidden aria-label="فهرست مطالب">
+    <h2>در این مقاله می‌خوانید</h2>
+
+    <div id="article-toc-wrap" class="article-toc__wrap">
+        <ul id="article-toc-list"></ul>
+    </div>
+
+    <button
+        id="article-toc-toggle"
+        class="article-toc__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="article-toc-wrap"
+        hidden
+    >
+        نمایش همه سرفصل‌ها
+        <span aria-hidden="true">⌄</span>
+    </button>
+</nav>
+
+<div id="article-content" class="article-body mt-10">{!! $article->content !!}</div>
+
+    @include('articles._trailer')
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const article = document.getElementById('article-content');
+    const toc = document.getElementById('article-toc');
+    const list = document.getElementById('article-toc-list');
+    const wrap = document.getElementById('article-toc-wrap');
+    const toggle = document.getElementById('article-toc-toggle');
+
+    if (!article || !toc || !list || !wrap || !toggle) return;
+
+    const headings = article.querySelectorAll('h2, h3');
+    if (!headings.length) return;
+
+    const usedIds = new Set();
+
+    headings.forEach((heading, index) => {
+        const base = heading.textContent.trim()
+            .toLowerCase()
+            .normalize('NFKC')
+            .replace(/[^\p{L}\p{N}]+/gu, '-')
+            .replace(/^-|-$/g, '') || `section-${index + 1}`;
+
+        let id = base;
+        let suffix = 2;
+
+        while (usedIds.has(id) || document.getElementById(id)) {
+            id = `${base}-${suffix++}`;
+        }
+
+        usedIds.add(id);
+        heading.id = id;
+
+        const item = document.createElement('li');
+        if (heading.tagName === 'H3') item.classList.add('toc-subitem');
+
+        const link = document.createElement('a');
+        link.href = `#${id}`;
+        link.textContent = heading.textContent.trim();
+
+        item.appendChild(link);
+        list.appendChild(item);
+    });
+
+    toc.hidden = false;
+
+    if (list.children.length <= 6) return;
+
+    wrap.classList.add('is-collapsible');
+    wrap.style.maxHeight = '17rem';
+    toggle.hidden = false;
+
+    toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+
+        if (expanded) {
+            wrap.style.maxHeight = '17rem';
+            wrap.classList.remove('is-expanded');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.innerHTML = 'نمایش همه سرفصل‌ها <span aria-hidden="true">⌄</span>';
+        } else {
+            wrap.style.maxHeight = wrap.scrollHeight + 'px';
+            wrap.classList.add('is-expanded');
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.innerHTML = 'بستن فهرست <span aria-hidden="true">⌃</span>';
+        }
+    });
+
+    wrap.addEventListener('transitionend', () => {
+        if (toggle.getAttribute('aria-expanded') === 'true') {
+            wrap.style.maxHeight = 'none';
+        }
+    });
+});
+</script>
+
 
         @if ($article->tags->isNotEmpty())
             <div class="mt-10 flex flex-wrap gap-2">
@@ -36,6 +135,11 @@
                 @endforeach
             </div>
         @endif
+
+        @include('articles._review')
+
+        @include('articles._actions')
+
 
         @if ($previous || $next)
             <nav class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
@@ -55,12 +159,14 @@
         @endif
     </article>
 
+    @include('articles._comments')
+
     @if ($related->isNotEmpty())
-        <section class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
-            <h2 class="font-display text-2xl font-bold">{{ __('Related articles') }}</h2>
-            <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section class="mx-auto max-w-7xl px-4 pb-28 pt-20 sm:px-6 lg:px-8">
+            <h2 class="text-center font-display text-3xl font-black">{{ __('Related articles') }}</h2>
+            <div class="mt-12 flex flex-wrap justify-center gap-5">
                 @foreach ($related as $item)
-                    <x-site.article-card :article="$item" />
+                    <div class="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)]"><x-site.article-card :article="$item" /></div>
                 @endforeach
             </div>
         </section>

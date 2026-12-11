@@ -47,7 +47,7 @@ HTML,
                 'slug' => 'bloodborne-fromsoftware-best-work',
                 'category' => 'opinion',
                 'game' => 'bloodborne',
-                'title' => 'بلادبورن؛ چرا برای خیلی‌ها هنوز بهترین کار فرم‌سافتور است؟',
+                'title' => 'بلادبورن؛ شاهکار تاریک و ترسناک دنیای بازی‌ها',
                 'subtitle' => 'جسارت، سرعت و کابوس‌های لاوکرفتی',
                 'excerpt' => 'بلادبورن بازیکن را وادار می‌کند جلو برود و حمله کند. همین ریسک‌پذیری، همراه با فضای گوتیک یارنام، آن را ماندگار کرده است.',
                 'days' => 6, 'views' => 1210, 'pick' => true,
@@ -102,11 +102,11 @@ HTML,
                 'slug' => 'gta-6-why-the-hype-is-so-big',
                 'category' => 'opinion',
                 'game' => 'grand-theft-auto-vi',
-                'title' => 'انتظار جی‌تی‌ای ۶؛ چرا هیاهو این‌قدر بزرگ است؟',
+                'title' => 'GTA 6؛ شاهکار قرن با متای 99 🔥',
                 'subtitle' => 'از وایس‌سیتی تا لئونیدا',
                 'excerpt' => 'نسخه‌ی اصلی قبلی سال ۲۰۱۳ آمد. فاصله‌ی طولانی، بازگشت به وایس‌سیتی و دو شخصیت اصلی دلیل‌های این انتظارند.',
                 'days' => 20, 'views' => 2310,
-                'tags' => ['جی‌تی‌ای ۶', 'راکستار', 'جهان‌باز'],
+                'tags' => ['GTA 6', 'راکستار', 'جهان‌باز'],
                 'content' => <<<'HTML'
 <p>آخرین نسخه‌ی اصلی سری، جی‌تی‌ای ۵، سال ۲۰۱۳ منتشر شد. هر بازی‌ای که پس از چنین فاصله‌ای بیاید، با انتظار بزرگ روبه‌رو می‌شود.</p>
 <h2>چه چیزی را می‌دانیم؟</h2>
@@ -117,6 +117,7 @@ HTML,
         ];
 
         foreach ($items as $a) {
+            if (Article::withTrashed()->where('slug', $a['slug'])->exists()) continue;
             $article = Article::updateOrCreate(['slug' => $a['slug']], [
                 'user_id' => $author->id,
                 'category_id' => $cats[$a['category']],

@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Article;
+use Illuminate\Http\Request;
+
+class SearchController extends Controller
+{
+    public function index(Request $request)
+    {
+        // % و _ حذف می‌شوند تا کاربر نتواند الگوی LIKE بسازد
+        $q = trim(str_replace(['%', '_'], ' ', (string) $request->query('q', '')));
+
+        $type = in_array($request->query('type'), [Article::TYPE_ARTICLE, Article::TYPE_NEWS, Article::TYPE_REVIEW], true)
+            ? $request->query('type')
+            : null;
+
+        $results = null;
+
+        if (mb_strlen($q) >= 2) {
+            $like = '%'.$q.'%';
+
+            $results = Article::published()
+                ->when($type, fn ($x) => $x->where('type', $type))
+                ->where(function ($w) use ($like) {
+                    $w->where('title', 'like', $like)
+                        ->orWhere('subtitle', 'like', $like)
+                        ->orWhere('excerpt', 'like', $like)
+                        ->orWhere('content', 'like', $like)
+                        ->orWhereHas('game', fn ($g) => $g->where('title', 'like', $like))
+                        ->orWhereHas('tags', fn ($t) => $t->where('name', 'like', $like))
+                        ->orWhereHas('author', fn ($a) => $a->where('name', 'like', $like)
+                            ->orWhere('username', 'like', $like));
+                })
+                ->with(['category', 'game', 'author'])
+                ->latestPublished()
+                ->paginate(9)
+                ->withQueryString();
+        }
+
+        return view('search.index', compact('q', 'type', 'results'));
+    }
+}

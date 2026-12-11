@@ -13,23 +13,6 @@ Route::get('/locale/{locale}', function (string $locale) {
     return redirect()->back();
 })->name('locale');
 
-/*
-| TEMPORARY placeholders so the navigation never 404s.
-| Each is replaced by a real controller in Phase 3/4; delete this loop then.
-*/
-foreach ([
-    'reviews' => 'Reviews',
-    'news' => 'Gaming News',
-    'community' => 'Community',
-    'polls' => 'Polls',
-    'about' => 'About Us',
-    'contact' => 'Contact Us',
-    'search' => 'Search',
-    'privacy' => 'Privacy Policy',
-    'terms' => 'Terms of Service',
-] as $uri => $title) {
-    Route::view('/'.$uri, 'soon', ['title' => $title])->name($uri);
-}
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -48,3 +31,24 @@ Route::get('/games', [\App\Http\Controllers\GameController::class, 'index'])->na
 Route::get('/articles', [\App\Http\Controllers\ArticleController::class, 'index'])->name('articles');
 Route::get('/articles/{slug}', [\App\Http\Controllers\ArticleController::class, 'show'])->name('articles.show');
 Route::get('/category/{category:slug}', fn (\App\Models\Category $category) => redirect()->route('articles', ['category' => $category->slug]))->name('category');
+
+Route::middleware(['auth', 'verified', \App\Http\Middleware\EnsureStaff::class])
+    ->prefix('admin')->name('admin.')->group(function () {
+        Route::redirect('/', '/admin/articles');
+        Route::resource('articles', \App\Http\Controllers\Admin\ArticleController::class)->except('show');
+        Route::resource('polls', \App\Http\Controllers\Admin\PollController::class)->except('show');
+        Route::patch('polls/{poll}/toggle', [\App\Http\Controllers\Admin\PollController::class, 'toggle'])->name('polls.toggle');
+    });
+
+Route::middleware('auth')->group(function () {
+    Route::post('/articles/{slug}/like', [\App\Http\Controllers\ArticleInteractionController::class, 'like'])
+        ->middleware('throttle:60,1')->name('articles.like');
+    Route::post('/articles/{slug}/bookmark', [\App\Http\Controllers\ArticleInteractionController::class, 'bookmark'])
+        ->middleware('throttle:60,1')->name('articles.bookmark');
+    Route::post('/articles/{slug}/comments', [\App\Http\Controllers\CommentController::class, 'store'])
+        ->middleware('throttle:10,1')->name('articles.comments.store');
+    Route::delete('/comments/{comment}', [\App\Http\Controllers\CommentController::class, 'destroy'])
+        ->name('comments.destroy');
+});
+
+require __DIR__.'/site.php';
