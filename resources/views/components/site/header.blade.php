@@ -23,7 +23,7 @@
         </a>
 
         {{-- Desktop navigation --}}
-        <nav class="nav-box hidden items-center xl:ms-auto xl:flex" aria-label="{{ __('Main navigation') }}">
+        <nav class="nav-box hidden items-center lg:ms-auto lg:flex max-xl:[&_.nav-item]:px-2.5 max-xl:[&_.nav-item]:text-[13px]" aria-label="{{ __('Main navigation') }}">
             @foreach ($links as $link)
                 <a href="{{ $link['href'] }}" class="nav-item" @if ($link['active']) aria-current="page" @endif>{{ $link['label'] }}</a>
             @endforeach
@@ -62,7 +62,7 @@
                                 {{ auth()->user()->initial }}
                             @endif
                         </span>
-                        <span class="hidden max-w-[7rem] truncate text-sm font-medium sm:block" dir="ltr">{{ auth()->user()->username }}</span>
+                        <span class="hidden max-w-[7rem] truncate text-sm font-medium xl:block" dir="ltr">{{ auth()->user()->username }}</span>
                         <i data-lucide="chevron-down" class="h-4 w-4 text-muted"></i>
                     </button>
 
@@ -99,8 +99,8 @@
                 </div>
             @endauth
 
-            {{-- Hamburger (below xl) --}}
-            <button type="button" @click="open = !open" class="icon-btn xl:hidden"
+            {{-- Hamburger (below lg) --}}
+            <button type="button" @click="open = !open" class="icon-btn lg:hidden"
                     aria-label="{{ __('Menu') }}" :aria-expanded="open">
                 <i data-lucide="menu" class="h-5 w-5" x-show="!open"></i>
                 <i data-lucide="x" class="h-5 w-5" x-show="open" x-cloak></i>
@@ -130,7 +130,7 @@
          x-transition:enter="transition duration-200 ease-out"
          x-transition:enter-start="-translate-y-2 opacity-0"
          x-transition:enter-end="translate-y-0 opacity-100"
-         class="border-t border-line/70 bg-bg/95 xl:hidden">
+         class="border-t border-line/70 bg-bg/95 lg:hidden">
         <nav class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6" aria-label="{{ __('Main navigation') }}">
             @foreach ($links as $link)
                 <a href="{{ $link['href'] }}"
