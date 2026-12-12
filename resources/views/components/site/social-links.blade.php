@@ -2,7 +2,7 @@
     $social = config('savepoint.social');
     $items = [
         ['telegram', 'Telegram', $social['telegram'], '#229ED9'],
-        ['discord', 'Discord', 'https://discord.gg/bqQbsCavn', '#5865F2'],
+        ['discord', 'Discord', 'https://discord.gg/96PZD3m7sM', '#5865F2'],
         ['github', 'GitHub', $social['github'], '#24292F'],
     ];
 @endphp
