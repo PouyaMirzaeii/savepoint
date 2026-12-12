@@ -71,6 +71,10 @@ Laravel 13 · PHP 8.4 · Blade · Alpine.js · Tailwind CSS 3 · Vite · MariaDB
 
 ## Database design (ERD)
 
+Simplified: only the key columns are shown. The full schema is in `database/migrations/`.
+
+### Content and games
+
 ```mermaid
 erDiagram
     ROLES ||--o{ USERS : "has"
@@ -78,42 +82,19 @@ erDiagram
     CATEGORIES ||--o{ ARTICLES : "groups"
     GAMES |o--o{ ARTICLES : "is about"
     ARTICLES }o--o{ TAGS : "tagged with"
-    ARTICLES ||--o{ COMMENTS : "has"
-    USERS ||--o{ COMMENTS : "posts"
-    COMMENTS |o--o{ COMMENTS : "replies to"
-    ARTICLES ||--o{ ARTICLE_LIKES : "receives"
-    USERS ||--o{ ARTICLE_LIKES : "gives"
-    ARTICLES ||--o{ BOOKMARKS : "saved in"
-    USERS ||--o{ BOOKMARKS : "saves"
-    COMMENTS ||--o{ COMMENT_LIKES : "receives"
-    USERS ||--o{ COMMENT_LIKES : "gives"
     ARTICLES ||--o| GAME_REVIEWS : "has score"
     GAMES ||--o{ GAME_REVIEWS : "reviewed in"
     GAMES ||--o{ GAME_RATINGS : "rated by"
     USERS ||--o{ GAME_RATINGS : "rates"
-    USERS ||--o{ POLLS : "creates"
-    POLLS ||--o{ POLL_OPTIONS : "offers"
-    POLLS ||--o{ POLL_VOTES : "collects"
-    POLL_OPTIONS ||--o{ POLL_VOTES : "chosen in"
-    USERS ||--o{ POLL_VOTES : "casts"
-    DISCUSSION_CATEGORIES ||--o{ DISCUSSIONS : "groups"
-    USERS ||--o{ DISCUSSIONS : "starts"
-    DISCUSSIONS ||--o{ DISCUSSION_REPLIES : "has"
-    USERS ||--o{ DISCUSSION_REPLIES : "writes"
-    DISCUSSIONS ||--o{ DISCUSSION_LIKES : "receives"
-    USERS ||--o{ DISCUSSION_LIKES : "gives"
-    USERS ||--o{ MEDIA : "uploads"
 
     ROLES {
         bigint id PK
-        string name
         string slug
     }
     USERS {
         bigint id PK
         bigint role_id FK
         string name
-        string username
         string email
         boolean is_banned
     }
@@ -122,33 +103,24 @@ erDiagram
         bigint user_id FK
         bigint category_id FK
         bigint game_id FK
-        string type
         string title
         string slug
-        longtext content
         string status
         timestamp published_at
-        boolean is_featured
-        bigint views_count
     }
     CATEGORIES {
         bigint id PK
         string name
-        string slug
     }
     TAGS {
         bigint id PK
         string name
-        string slug
     }
     GAMES {
         bigint id PK
         string title
-        string slug
         string developer
-        string publisher
         date release_date
-        boolean is_popular
     }
     GAME_REVIEWS {
         bigint id PK
@@ -162,60 +134,94 @@ erDiagram
         bigint user_id FK
         tinyint rating
     }
+```
+
+### Comments, likes and bookmarks
+
+```mermaid
+erDiagram
+    USERS ||--o{ COMMENTS : "posts"
+    ARTICLES ||--o{ COMMENTS : "has"
+    COMMENTS |o--o{ COMMENTS : "replies to"
+    ARTICLES ||--o{ ARTICLE_LIKES : "receives"
+    USERS ||--o{ ARTICLE_LIKES : "gives"
+    ARTICLES ||--o{ BOOKMARKS : "saved in"
+    USERS ||--o{ BOOKMARKS : "saves"
+    COMMENTS ||--o{ COMMENT_LIKES : "receives"
+    USERS ||--o{ COMMENT_LIKES : "gives"
+
+    USERS {
+        bigint id PK
+        string name
+    }
+    ARTICLES {
+        bigint id PK
+        string title
+    }
     COMMENTS {
         bigint id PK
         bigint article_id FK
         bigint user_id FK
         bigint parent_id FK
         text body
-        string status
     }
     ARTICLE_LIKES {
-        bigint id PK
+        bigint article_id FK
+        bigint user_id FK
+    }
+    BOOKMARKS {
         bigint article_id FK
         bigint user_id FK
     }
     COMMENT_LIKES {
-        bigint id PK
         bigint comment_id FK
         bigint user_id FK
     }
-    BOOKMARKS {
+```
+
+### Polls and community discussions
+
+```mermaid
+erDiagram
+    USERS ||--o{ POLLS : "creates"
+    POLLS ||--o{ POLL_OPTIONS : "offers"
+    POLL_OPTIONS ||--o{ POLL_VOTES : "chosen in"
+    USERS ||--o{ POLL_VOTES : "casts"
+    DISCUSSION_CATEGORIES ||--o{ DISCUSSIONS : "groups"
+    USERS ||--o{ DISCUSSIONS : "starts"
+    DISCUSSIONS ||--o{ DISCUSSION_REPLIES : "has"
+    USERS ||--o{ DISCUSSION_REPLIES : "writes"
+    DISCUSSIONS ||--o{ DISCUSSION_LIKES : "receives"
+    USERS ||--o{ DISCUSSION_LIKES : "gives"
+
+    USERS {
         bigint id PK
-        bigint article_id FK
-        bigint user_id FK
+        string name
     }
     POLLS {
         bigint id PK
         bigint user_id FK
         string question
         boolean is_active
-        timestamp ends_at
     }
     POLL_OPTIONS {
         bigint id PK
         bigint poll_id FK
         string label
-        int votes_count
     }
     POLL_VOTES {
-        bigint id PK
-        bigint poll_id FK
         bigint poll_option_id FK
         bigint user_id FK
     }
     DISCUSSION_CATEGORIES {
         bigint id PK
         string name
-        string slug
     }
     DISCUSSIONS {
         bigint id PK
         bigint user_id FK
         bigint discussion_category_id FK
         string title
-        boolean is_pinned
-        boolean is_locked
     }
     DISCUSSION_REPLIES {
         bigint id PK
@@ -224,30 +230,12 @@ erDiagram
         text body
     }
     DISCUSSION_LIKES {
-        bigint id PK
         bigint discussion_id FK
         bigint user_id FK
     }
-    MEDIA {
-        bigint id PK
-        bigint user_id FK
-        string path
-        string mime_type
-    }
-    CONTACT_MESSAGES {
-        bigint id PK
-        string name
-        string email
-        text message
-    }
-    NEWSLETTER_SUBSCRIBERS {
-        bigint id PK
-        string email
-        timestamp confirmed_at
-    }
 ```
 
-`article_tag` is the pivot table of the many-to-many relation between articles and tags. Framework tables (cache, jobs, sessions, migrations) are omitted.
+`article_tag` is the pivot table of the many-to-many relation between articles and tags. Standalone tables (`media`, `contact_messages`, `newsletter_subscribers`) and framework tables (cache, jobs, sessions, migrations) are omitted.
 
 ## Getting started
 
