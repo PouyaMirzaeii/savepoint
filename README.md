@@ -32,7 +32,7 @@ A Persian-language **game magazine** built with Laravel: long-form articles, gam
 - **Articles & news** with auto-generated table of contents, estimated reading time, and collapsible **spoiler sections** (story summary first, full story on click)
 - **Game catalogue** with covers, tags and per-game pages
 - **Reader opinions** page: comments grouped per game as colourful cards; hover plays a short game clip
-- **Comments** on articles, with likes and bookmarks
+- **Comments** on articles with one-level replies, plus likes and bookmarks
 - **Trailer player**: playback speed, resizable player, download, WebVTT subtitle support
 - **RTL-first UI** (Persian / English), dark and light themes
 
@@ -63,7 +63,7 @@ Laravel 13 · PHP 8.4 · Blade · Alpine.js · Tailwind CSS 3 · Vite · MariaDB
 | Actor | Use cases |
 |-------|-----------|
 | **Visitor** | Browse home, news, reviews and the game catalogue; read articles; search; filter by category; read community discussions and poll results; send a contact message; switch language; register / log in |
-| **User** (registered) | Everything a visitor can do, plus: comment on articles, like and bookmark articles, vote in polls, start community discussions, reply to and like discussions, edit profile, verify email, reset password |
+| **User** (registered) | Everything a visitor can do, plus: comment on and reply to comments on articles, like and bookmark articles, vote in polls, start community discussions, reply to and like discussions, edit profile, verify email, reset password |
 | **Editor** | Enter the management area; create, edit and delete **their own** articles and polls |
 | **Admin** | Everything an editor can do, for **all** authors' articles and polls |
 
