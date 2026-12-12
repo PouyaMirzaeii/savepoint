@@ -46,9 +46,9 @@ Laravel 13 · PHP 8.4 · Blade · Alpine.js · Tailwind CSS 3 · Vite · MariaDB
 
 - Publish and read articles, news and game reviews, grouped by category and tags, with search
 - Game catalogue with per-game pages, ratings and review scores
-- Registered users can comment (with replies), like, bookmark, vote in polls, and take part in community discussions
-- Role-based access: admin, editor and regular user
-- Admin panel for creating articles and polls
+- Registered users can comment, like and bookmark articles, vote in polls, and take part in community discussions
+- Role-based access: admin, editor and regular user (editors manage only their own content)
+- Management area for creating and editing articles and polls
 - Contact form, email verification and password reset
 
 **Non-functional**
@@ -62,12 +62,12 @@ Laravel 13 · PHP 8.4 · Blade · Alpine.js · Tailwind CSS 3 · Vite · MariaDB
 
 | Actor | Use cases |
 |-------|-----------|
-| **Visitor** | Browse home, news, reviews and game catalogue; read articles; search; filter by category; read discussions and poll results; send a contact message; switch language; register / log in |
-| **User** (registered) | Everything a visitor can do, plus: comment and reply, like articles/comments, bookmark articles, vote in polls, rate games, start discussion threads and reply, edit profile, reset password |
-| **Editor** | Write and manage articles and reviews |
-| **Admin** | Everything above, plus: manage articles and polls, ban users, manage roles and content moderation |
+| **Visitor** | Browse home, news, reviews and the game catalogue; read articles; search; filter by category; read community discussions and poll results; send a contact message; switch language; register / log in |
+| **User** (registered) | Everything a visitor can do, plus: comment on articles, like and bookmark articles, vote in polls, start community discussions, reply to and like discussions, edit profile, verify email, reset password |
+| **Editor** | Enter the management area; create, edit and delete **their own** articles and polls |
+| **Admin** | Everything an editor can do, for **all** authors' articles and polls |
 
-> Roles in the database: `admin`, `editor`, `user`.
+> Roles in the database: `admin`, `editor`, `user`. Banned users (`users.is_banned`) cannot vote in polls or post in discussions; the flag is set directly in the database. Game ratings and comment likes exist in the schema but are not exposed in the UI yet.
 
 ## Database design (ERD)
 
