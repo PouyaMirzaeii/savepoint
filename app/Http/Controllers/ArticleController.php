@@ -10,10 +10,12 @@ class ArticleController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = Category::orderBy('sort_order')->get();
+        $ids = Article::published()->ofType(Article::TYPE_ARTICLE)->pluck('category_id')->unique();
+        $categories = Category::whereIn('id', $ids)->orderBy('sort_order')->get();
         $active = $categories->firstWhere('slug', $request->query('category'));
 
         $articles = Article::published()
+            ->ofType(Article::TYPE_ARTICLE)
             ->when($active, fn ($q) => $q->where('category_id', $active->id))
             ->with(['category', 'game', 'author'])
             ->latestPublished()

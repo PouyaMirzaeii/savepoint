@@ -20,7 +20,7 @@
                     <div class="p-6">
                         <h2 dir="auto" class="font-display text-lg font-semibold">{{ $game->title }}</h2>
                         <p dir="auto" class="mt-1 text-xs text-muted">
-                            {{ $game->developer }} · {{ $game->release_date?->year ?? __('Release date TBA') }}
+                            {{ collect([$game->developer, $game->release_date?->year])->filter()->implode(' · ') }}
                         </p>
 
                         <p class="mt-3 text-sm leading-7 text-muted">{{ str($game->description)->limit(140) }}</p>
