@@ -9,9 +9,12 @@
         ? asset('storage/'.$trailerFile) : null;
     $trailerPoster = $article->game?->cover_image ? asset('storage/'.$article->game->cover_image) : null;
     $trailerLabel = $article->game?->title;
-    $trailerSubsFile = 'trailers/'.$trailerName.'.fa.vtt';
-    $trailerSubs = \Illuminate\Support\Facades\Storage::disk('public')->exists($trailerSubsFile)
-        ? asset('storage/'.$trailerSubsFile) : null;
+    $trailerSubs = null; $subLang = 'fa'; $subLabel = 'فارسی';
+    foreach ([['fa', 'فارسی'], ['en', 'English']] as [$l, $n]) {
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists('trailers/'.$trailerName.'.'.$l.'.vtt')) {
+            $trailerSubs = asset('storage/trailers/'.$trailerName.'.'.$l.'.vtt'); $subLang = $l; $subLabel = $n; break;
+        }
+    }
 @endphp
 
 @if ($trailerUrl)
@@ -55,7 +58,7 @@
 
     <div class="tp" data-trailer data-size="m" tabindex="0">
         <video preload="metadata" playsinline @if ($trailerPoster) poster="{{ $trailerPoster }}" @endif src="{{ $trailerUrl }}">
-            @if ($trailerSubs)<track kind="subtitles" srclang="fa" label="فارسی" src="{{ $trailerSubs }}" default>@endif
+            @if ($trailerSubs)<track kind="subtitles" srclang="{{ $subLang }}" label="{{ $subLabel }}" src="{{ $trailerSubs }}" default>@endif
         </video>
         <span class="tp-big" data-act="toggle">▶</span>
 
@@ -84,7 +87,7 @@
                 </div>
             </div>
 
-            @if ($trailerSubs)<button type="button" class="tp-btn tp-cc" data-act="cc" title="زیرنویس فارسی">CC فارسی</button>@endif
+            @if ($trailerSubs)<button type="button" class="tp-btn tp-cc" data-act="cc" title="Subtitles">CC {{ $subLabel }}</button>@endif
             <a class="tp-btn" href="{{ $trailerUrl }}" download="{{ $trailerName }}-trailer.mp4" title="دانلود ویدیو">⬇ دانلود</a>
             <button type="button" class="tp-btn" data-act="full" title="تمام‌صفحه">⛶</button>
         </div>
