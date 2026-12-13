@@ -41,3 +41,6 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/community/{slug}', [DiscussionController::class, 'show'])->name('community.show');
+
+// ---- پیام‌های من --------------------------------------------------------------
+Route::get('/contact/mine', [ContactController::class, 'mine'])->middleware('auth')->name('contact.mine');

@@ -13,7 +13,7 @@
             <h1 class="mt-4 font-display text-3xl font-bold leading-[1.5] sm:text-4xl">{{ $article->title }}</h1>
 
             @if ($article->subtitle)
-                <p class="mt-3 text-lg text-muted">{{ $article->subtitle }}</p>
+                <p class="mt-3 text-center text-lg text-muted">{{ $article->subtitle }}</p>
             @endif
 
             <p class="mt-5 text-sm text-muted">
@@ -49,6 +49,30 @@
 </nav>
 
 <div id="article-content" class="article-body mt-10">{!! $article->content !!}</div>
+<script>
+/* pauseOthers: فقط یک صدا هم‌زمان پخش شود */
+document.addEventListener('play', function (e) {
+  var t = e.target;
+  if (!t || !t.matches || !t.matches('audio,video')) return;
+  if (t.tagName === 'VIDEO' && t.muted) return;
+  document.querySelectorAll('audio,video').forEach(function (m) {
+    if (m !== t && !m.paused && !(m.tagName === 'VIDEO' && m.muted)) m.pause();
+  });
+}, true);
+</script>
+<script>
+(function(){
+  var h=document.querySelector('h1'); if(!h) return;
+  function fit(){
+    h.style.whiteSpace='nowrap'; h.style.fontSize='';
+    var s=parseFloat(getComputedStyle(h).fontSize);
+    while(h.scrollWidth>h.clientWidth && s>20){ s-=1; h.style.fontSize=s+'px'; }
+    if(h.scrollWidth>h.clientWidth){ h.style.whiteSpace=''; h.style.fontSize=''; }
+  }
+  fit(); addEventListener('resize',fit);
+  if(document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
 
     @include('articles._trailer')
 
@@ -100,14 +124,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (list.children.length <= 6) return;
 
     wrap.classList.add('is-collapsible');
-    wrap.style.maxHeight = '17rem';
+    wrap.style.maxHeight = '10rem';
     toggle.hidden = false;
 
     toggle.addEventListener('click', () => {
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
 
         if (expanded) {
-            wrap.style.maxHeight = '17rem';
+            wrap.style.maxHeight = '10rem';
             wrap.classList.remove('is-expanded');
             toggle.setAttribute('aria-expanded', 'false');
             toggle.innerHTML = 'نمایش همه سرفصل‌ها <span aria-hidden="true">⌄</span>';

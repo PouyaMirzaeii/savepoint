@@ -17,7 +17,16 @@ class ContactController extends Controller
     {
         // honeypot: ربات‌ها این فیلد مخفی را پر می‌کنند
         if ($request->filled('website')) {
-            return redirect()->route('contact');
+            return back();
+        }
+
+        $user = $request->user();
+        if ($user) {
+            // کاربر واردشده: نام و ایمیل از خود حساب می‌آید
+            $request->merge([
+                'name' => $user->name ?? $user->username ?? 'کاربر',
+                'email' => $user->email,
+            ]);
         }
 
         $data = $request->validate([
@@ -27,9 +36,15 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'min:10', 'max:3000'],
         ]);
 
-        ContactMessage::create($data);
+        ContactMessage::create($data + ['user_id' => $user?->id]);
 
-        return redirect()->route('contact')
-            ->with('toast', ['type' => 'success', 'message' => __('Your message was sent. Thank you!')]);
+        $response = back()->with('toast', ['type' => 'success', 'message' => __('Your message was sent. Thank you!')]);
+
+        return $request->input('tab') === 'messages' ? $response->withFragment('messages') : $response;
+    }
+
+    public function mine(Request $request)
+    {
+        return redirect(route('profile.edit').'#messages');
     }
 }

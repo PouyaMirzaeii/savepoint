@@ -1,12 +1,11 @@
 <x-app-layout :title="__('Gaming News')">
 @php
     $picture = function ($n) {
-        $file = "news/{$n->slug}.jpg";
+        $file = $n->cover_image ?: "news/{$n->slug}.jpg";
         return file_exists(storage_path("app/public/{$file}")) ? $file : $n->game?->cover_image;
     };
     // slides with a real picture come first
-    $slides = $news->sortByDesc(fn ($n) => $picture($n) ? 1 : 0)->take(7)->values();
-    $genres = $news->pluck('subtitle')->filter()->unique()->values();
+    $slides = $pool->sortByDesc(fn ($n) => $picture($n) ? 1 : 0)->take(7)->values();
     $hue = fn ($text) => crc32((string) $text) % 360;
 @endphp
 
@@ -33,7 +32,7 @@
     <h1 class="font-display text-3xl font-bold">{{ __('Gaming News') }}</h1>
     <p class="mt-1 text-muted">{{ __('Latest news from the gaming world') }}</p>
 
-    @if ($news->isEmpty())
+    @if ($news->isEmpty() && ! $source)
         <p class="mt-10 text-muted">{{ __('Nothing here yet.') }}</p>
     @else
         <div class="nw-hero mt-6 shadow-card"
@@ -65,35 +64,42 @@
             </div>
         </div>
 
-        <div x-data="{ genre: '' }">
-            <div class="mt-8 flex flex-wrap gap-2">
-                <button type="button" class="rounded-full border border-line px-4 py-1.5 text-sm"
-                        :class="genre === '' && 'bg-accent text-white'" @click="genre = ''">همه</button>
-                @foreach ($genres as $g)
-                    <button type="button" class="rounded-full border border-line px-4 py-1.5 text-sm"
-                            :class="genre === @js($g) && 'bg-accent text-white'" @click="genre = @js($g)">{{ $g }}</button>
-                @endforeach
-            </div>
-
-            <div class="nw-grid mt-6">
-                @foreach ($news as $item)
-                    <article class="nw-card overflow-hidden rounded-2xl border border-line bg-surface shadow-card"
-                             x-show="genre === '' || genre === @js($item->subtitle)" x-transition.opacity>
-                        <a href="{{ route('articles.show', $item->slug) }}" class="nw-thumb"
-                           style="background: linear-gradient(135deg, hsl({{ $hue($item->slug) }} 60% 30%), hsl({{ $hue($item->title) }} 60% 10%))">
-                            @if ($picture($item)) <img src="{{ asset('storage/'.$picture($item)) }}" alt="{{ $item->title }}" loading="lazy"> @endif
-                        </a>
-                        <div class="p-5">
-                            <p class="text-xs text-muted"><span class="text-accent">{{ $item->subtitle }}</span> · {{ $item->published_at->translatedFormat('j F Y') }}</p>
-                            <h2 class="mt-2 font-display text-lg font-semibold leading-8">
-                                <a href="{{ route('articles.show', $item->slug) }}" class="hover:text-accent">{{ $item->title }}</a>
-                            </h2>
-                            <p class="mt-2 text-sm leading-7 text-muted">{{ $item->excerpt }}</p>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
+        <div class="mt-8 flex flex-wrap gap-2">
+            <a href="{{ route('news') }}" class="rounded-full border border-line px-4 py-1.5 text-sm {{ $source ? '' : 'bg-accent text-white' }}">همه</a>
+            @foreach ($sources as $g)
+                <a href="{{ route('news', ['source' => $g]) }}"
+                   class="rounded-full border border-line px-4 py-1.5 text-sm {{ $source === $g ? 'bg-accent text-white' : '' }}">{{ $g }}</a>
+            @endforeach
         </div>
+
+        <div class="nw-grid mt-6" id="nwGrid">
+            @include('news._cards')
+        </div>
+
+        @if ($news->hasMorePages())
+            <div class="mt-10 text-center"
+                 x-data="{ next: @js($news->nextPageUrl()), loading: false,
+                    async more() {
+                        this.loading = true;
+                        try {
+                            const u = new URL(this.next, location.href);
+                            u.searchParams.set('partial', 1);
+                            const r = await fetch(u);
+                            document.getElementById('nwGrid').insertAdjacentHTML('beforeend', await r.text());
+                            if (r.headers.get('X-Has-More') === '1') {
+                                const n = new URL(this.next, location.href);
+                                n.searchParams.set('page', Number(n.searchParams.get('page')) + 1);
+                                this.next = n.toString();
+                            } else { this.next = null }
+                        } finally { this.loading = false }
+                    } }">
+                <button type="button" x-show="next" @click="more()" :disabled="loading"
+                        class="rounded-full border border-line bg-surface px-8 py-2.5 text-sm shadow-card transition hover:border-accent hover:text-accent disabled:opacity-50">
+                    <span x-show="!loading">نمایش خبرهای بیشتر</span>
+                    <span x-show="loading" x-cloak>در حال بارگذاری…</span>
+                </button>
+            </div>
+        @endif
     @endif
 </section>
 </x-app-layout>

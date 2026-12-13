@@ -6,3 +6,6 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+\Illuminate\Support\Facades\Schedule::command('news:fetch --limit=1')->hourly()->withoutOverlapping();
+\Illuminate\Support\Facades\Schedule::command('news:covers')->hourly()->withoutOverlapping();
