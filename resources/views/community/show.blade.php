@@ -28,7 +28,7 @@
             <span>· {{ number_format($discussion->views_count) }} {{ __('views') }}</span>
         </div>
 
-        <div class="mt-6 whitespace-pre-line break-words leading-8 text-ink/90">{{ $discussion->body }}</div>
+        <div class="mt-6 whitespace-pre-line break-words leading-8 text-ink/90">{!! \App\Support\Spoiler::render($discussion->body) !!}</div>
 
         <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5"
              x-data="{
@@ -101,7 +101,7 @@
                                 @endif
                             </div>
 
-                            <p class="mt-1 whitespace-pre-line break-words text-sm leading-7 text-ink/90">{{ $reply->body }}</p>
+                            <p class="mt-1 whitespace-pre-line break-words text-sm leading-7 text-ink/90">{!! \App\Support\Spoiler::render($reply->body) !!}</p>
 
                             @if ($me && ($me->id === $reply->user_id || $isStaff))
                                 <form method="POST" action="{{ route('community.replies.destroy', $reply) }}" class="mt-2"
@@ -125,7 +125,8 @@
                     @auth
                         <form method="POST" action="{{ route('community.reply', $discussion->slug) }}">
                             @csrf
-                            <textarea name="body" rows="3" class="field" required minlength="2" maxlength="3000"
+                            <x-site.spoiler-toolbar target="reply-body" />
+                            <textarea id="reply-body" name="body" rows="3" class="field" required minlength="2" maxlength="3000"
                                       placeholder="{{ __('Write a reply…') }}">{{ old('body') }}</textarea>
                             @error('body')<p class="mt-1 text-xs text-hot">{{ $message }}</p>@enderror
                             <button type="submit" class="btn-primary mt-3 px-5">{{ __('Post reply') }}</button>
@@ -139,4 +140,19 @@
             </div>
         </section>
     </article>
+
+    <style>
+        .sp { display: inline; padding: 0 .35rem; border-radius: .4rem; background: rgba(148,163,184,.22); color: transparent;
+              text-shadow: 0 0 9px rgba(226,232,240,.9); cursor: pointer; user-select: none; transition: all .25s; }
+        .sp:hover { background: rgba(148,163,184,.34); }
+        .sp.on { color: inherit; text-shadow: none; background: rgba(139,92,246,.18); user-select: text; }
+    </style>
+    <script>
+        document.addEventListener('click', e => { const s = e.target.closest('.sp'); if (s) s.classList.toggle('on'); });
+        document.addEventListener('keydown', e => {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('sp')) {
+                e.preventDefault(); e.target.classList.toggle('on');
+            }
+        });
+    </script>
 </x-app-layout>

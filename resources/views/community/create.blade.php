@@ -24,6 +24,7 @@
 
             <div>
                 <label for="body" class="mb-1 block text-sm font-medium">{{ __('Message') }}</label>
+                <x-site.spoiler-toolbar target="body" />
                 <textarea id="body" name="body" rows="8" class="field" required minlength="10" maxlength="5000">{{ old('body') }}</textarea>
                 @error('body')<p class="mt-1 text-xs text-hot">{{ $message }}</p>@enderror
             </div>

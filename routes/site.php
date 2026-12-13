@@ -44,3 +44,9 @@ Route::get('/community/{slug}', [DiscussionController::class, 'show'])->name('co
 
 // ---- پیام‌های من --------------------------------------------------------------
 Route::get('/contact/mine', [ContactController::class, 'mine'])->middleware('auth')->name('contact.mine');
+
+// ---- نقد کاربران -----------------------------------------------------------
+Route::middleware('auth')->group(function () {
+    Route::post('/reviews/user', [ReviewController::class, 'storeUser'])->middleware('throttle:5,1')->name('reviews.user.store');
+    Route::delete('/reviews/user/{userReview}', [ReviewController::class, 'destroyUser'])->name('reviews.user.destroy');
+});
