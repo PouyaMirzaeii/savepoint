@@ -178,23 +178,63 @@
         </section>
 
         @forelse ($messages as $m)
-            <article class="panel p-6">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h3 class="font-display text-lg font-bold">{{ $m->subject }}</h3>
-                    @if ($m->replied_at)
-                        <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs text-emerald-400">پاسخ داده شد</span>
-                    @else
-                        <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs text-amber-400">در انتظار پاسخ</span>
-                    @endif
-                </div>
-                <p class="mt-1 text-xs text-muted">{{ $m->created_at->translatedFormat('j F Y · H:i') }}</p>
-                <p class="mt-4 whitespace-pre-line leading-8">{{ $m->message }}</p>
-                @if ($m->reply)
-                    <div class="mt-5 rounded-xl border border-accent/40 bg-accent/10 p-4">
-                        <p class="text-xs font-semibold text-accent">پاسخ SavePoint · {{ $m->replied_at?->translatedFormat('j F Y') }}</p>
-                        <p class="mt-2 whitespace-pre-line leading-8">{{ $m->reply }}</p>
+            <article class="panel p-6" x-data="{ editing: {{ old('_edit') == $m->id ? 'true' : 'false' }} }">
+                @php $locked = $m->replied_at || $m->reply; @endphp
+
+                <div x-show="!editing">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="font-display text-lg font-bold">{{ $m->subject }}</h3>
+                        @if ($m->replied_at)
+                            <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs text-emerald-400">پاسخ داده شد</span>
+                        @else
+                            <span class="rounded-full bg-amber-500/15 px-3 py-1 text-xs text-amber-400">در انتظار پاسخ</span>
+                        @endif
                     </div>
-                @endif
+                    <p class="mt-1 text-xs text-muted">{{ $m->created_at->translatedFormat('j F Y · H:i') }}</p>
+                    <p class="mt-4 whitespace-pre-line leading-8">{{ $m->message }}</p>
+                    @if ($m->reply)
+                        <div class="mt-5 rounded-xl border border-accent/40 bg-accent/10 p-4">
+                            <p class="text-xs font-semibold text-accent">پاسخ SavePoint · {{ $m->replied_at?->translatedFormat('j F Y') }}</p>
+                            <p class="mt-2 whitespace-pre-line leading-8">{{ $m->reply }}</p>
+                        </div>
+                    @endif
+
+                    <div class="mt-5 flex items-center gap-5 border-t border-line pt-4 text-sm">
+                        @unless ($locked)
+                            <button type="button" @click="editing = true" class="text-accent hover:underline">ویرایش</button>
+                        @endunless
+                        <form method="POST" action="{{ route('contact.destroy', $m) }}"
+                              onsubmit='return confirm(@json("این پیام حذف شود؟"))'>
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-hot hover:underline">حذف</button>
+                        </form>
+                    </div>
+                </div>
+
+                @unless ($locked)
+                    @php $isEdit = old('_edit') == $m->id; @endphp
+                    <form x-show="editing" x-cloak method="POST" action="{{ route('contact.update', $m) }}" class="grid gap-4">
+                        @csrf
+                        @method('PUT')
+                        <input type="hidden" name="_edit" value="{{ $m->id }}">
+                        <div>
+                            <label for="e_subject_{{ $m->id }}" class="field-label">موضوع</label>
+                            <input id="e_subject_{{ $m->id }}" name="edit_subject" class="field" required maxlength="150"
+                                   value="{{ $isEdit ? old('edit_subject') : $m->subject }}">
+                            @if ($isEdit) @error('edit_subject')<p class="mt-1 text-xs text-hot">{{ $message }}</p>@enderror @endif
+                        </div>
+                        <div>
+                            <label for="e_message_{{ $m->id }}" class="field-label">متن پیام</label>
+                            <textarea id="e_message_{{ $m->id }}" name="edit_message" rows="4" class="field" required minlength="10" maxlength="3000">{{ $isEdit ? old('edit_message') : $m->message }}</textarea>
+                            @if ($isEdit) @error('edit_message')<p class="mt-1 text-xs text-hot">{{ $message }}</p>@enderror @endif
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button type="submit" class="btn-primary px-6 py-2">ذخیره</button>
+                            <button type="button" @click="editing = false" class="text-sm text-muted hover:text-ink">انصراف</button>
+                        </div>
+                    </form>
+                @endunless
             </article>
         @empty
             <div class="panel p-8 text-center text-sm text-muted">هنوز پیامی نفرستادی.</div>

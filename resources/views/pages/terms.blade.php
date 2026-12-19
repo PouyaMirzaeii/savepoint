@@ -11,7 +11,6 @@
                 <li>مدیران می‌توانند محتوای نامناسب را حذف و حساب‌های متخلف را مسدود کنند.</li>
                 <li>مقالات و نقدهای سایت متعلق به نویسندگان آن‌هاست؛ بازنشر بدون ذکر منبع مجاز نیست.</li>
             </ul>
-            <p class="text-sm text-muted">این متن برای پروژه دانشگاهی نوشته شده و جایگزین مشاوره حقوقی نیست.</p>
         @else
             <h2 class="font-display text-xl font-bold text-ink">Rules of use</h2>
             <ul class="list-disc space-y-1 ps-6">
@@ -21,7 +20,6 @@
                 <li>Moderators may remove inappropriate content and ban offending accounts.</li>
                 <li>Articles and reviews belong to their authors; republishing without credit is not allowed.</li>
             </ul>
-            <p class="text-sm text-muted">This text was written for a university project and is not legal advice.</p>
         @endif
     </section>
 </x-app-layout>

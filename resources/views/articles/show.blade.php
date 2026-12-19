@@ -49,6 +49,7 @@
 </nav>
 
 <div id="article-content" class="article-body mt-10">{!! $article->content !!}</div>
+@include('articles._news-extra')
 <script>
 /* pauseOthers: فقط یک صدا هم‌زمان پخش شود */
 document.addEventListener('play', function (e) {
@@ -169,13 +170,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <nav class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
                 @if ($previous)
                     <a href="{{ route('articles.show', $previous->slug) }}" class="rounded-xl border border-line p-4 transition hover:border-accent/60">
-                        <span class="text-xs text-muted">{{ __('Previous article') }}</span>
+                        <span class="text-xs text-muted">{{ $article->type === \App\Models\Article::TYPE_NEWS ? 'خبر قبلی' : __('Previous article') }}</span>
                         <span class="mt-1 block text-sm font-semibold">{{ $previous->title }}</span>
                     </a>
                 @endif
                 @if ($next)
                     <a href="{{ route('articles.show', $next->slug) }}" class="rounded-xl border border-line p-4 transition hover:border-accent/60 sm:col-start-2">
-                        <span class="text-xs text-muted">{{ __('Next article') }}</span>
+                        <span class="text-xs text-muted">{{ $article->type === \App\Models\Article::TYPE_NEWS ? 'خبر بعدی' : __('Next article') }}</span>
                         <span class="mt-1 block text-sm font-semibold">{{ $next->title }}</span>
                     </a>
                 @endif
@@ -187,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     @if ($related->isNotEmpty())
         <section class="mx-auto max-w-7xl px-4 pb-28 pt-20 sm:px-6 lg:px-8">
-            <h2 class="text-center font-display text-3xl font-black">{{ __('Related articles') }}</h2>
+            <h2 class="text-center font-display text-3xl font-black">{{ $article->type === \App\Models\Article::TYPE_NEWS ? 'خبرهای مرتبط' : __('Related articles') }}</h2>
             <div class="mt-12 flex flex-wrap justify-center gap-5">
                 @foreach ($related as $item)
                     <div class="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)]"><x-site.article-card :article="$item" /></div>

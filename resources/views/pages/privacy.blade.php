@@ -11,7 +11,6 @@
             <p>از کوکی برای نگه‌داشتن نشست ورود، زبان و پوسته (روشن/تیره) استفاده می‌کنیم.</p>
             <h2 class="font-display text-xl font-bold text-ink">حذف اطلاعات</h2>
             <p>می‌توانید حساب خود را از صفحه پروفایل حذف کنید؛ با حذف حساب، اطلاعات شما هم پاک می‌شود.</p>
-            <p class="text-sm text-muted">این متن برای پروژه دانشگاهی نوشته شده و جایگزین مشاوره حقوقی نیست.</p>
         @else
             <h2 class="font-display text-xl font-bold text-ink">What we collect</h2>
             <p>On sign-up: name, username, email and password (hashed). While using the site: comments, forum replies, likes, bookmarks and votes. When you contact us: name, email and message.</p>
@@ -21,7 +20,6 @@
             <p>We use cookies for your login session, language and theme (light/dark).</p>
             <h2 class="font-display text-xl font-bold text-ink">Deleting your data</h2>
             <p>You can delete your account from the profile page; your data is removed with it.</p>
-            <p class="text-sm text-muted">This text was written for a university project and is not legal advice.</p>
         @endif
     </section>
 </x-app-layout>

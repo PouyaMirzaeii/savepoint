@@ -77,8 +77,9 @@
         </div>
 
         @if ($news->hasMorePages())
-            <div class="mt-10 text-center"
-                 x-data="{ next: @js($news->nextPageUrl()), loading: false,
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-3"
+                 x-data="{ first: @js($news->nextPageUrl()), next: @js($news->nextPageUrl()), loading: false, base: 0, expanded: false,
+                    init() { this.base = document.getElementById('nwGrid').children.length },
                     async more() {
                         this.loading = true;
                         try {
@@ -86,17 +87,29 @@
                             u.searchParams.set('partial', 1);
                             const r = await fetch(u);
                             document.getElementById('nwGrid').insertAdjacentHTML('beforeend', await r.text());
+                            this.expanded = true;
                             if (r.headers.get('X-Has-More') === '1') {
                                 const n = new URL(this.next, location.href);
                                 n.searchParams.set('page', Number(n.searchParams.get('page')) + 1);
                                 this.next = n.toString();
                             } else { this.next = null }
                         } finally { this.loading = false }
+                    },
+                    less() {
+                        const g = document.getElementById('nwGrid');
+                        while (g.children.length > this.base) g.lastElementChild.remove();
+                        this.next = this.first;
+                        this.expanded = false;
+                        g.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     } }">
                 <button type="button" x-show="next" @click="more()" :disabled="loading"
                         class="rounded-full border border-line bg-surface px-8 py-2.5 text-sm shadow-card transition hover:border-accent hover:text-accent disabled:opacity-50">
                     <span x-show="!loading">نمایش خبرهای بیشتر</span>
                     <span x-show="loading" x-cloak>در حال بارگذاری…</span>
+                </button>
+                <button type="button" x-show="expanded" x-cloak @click="less()"
+                        class="rounded-full border border-line bg-surface px-8 py-2.5 text-sm shadow-card transition hover:border-accent hover:text-accent">
+                    نمایش خبرهای کمتر
                 </button>
             </div>
         @endif

@@ -1,9 +1,9 @@
 @php
     // Cached for an hour; moves to a View Composer when more shared data appears.
     $footerCategories = \Illuminate\Support\Facades\Cache::remember(
-        'footer.categories.'.app()->getLocale(),
+        'footer.categories.v2.'.app()->getLocale(),
         3600,
-        fn () => \App\Models\Category::orderBy('sort_order')->limit(8)->get(['name', 'slug'])->toArray()
+        fn () => \App\Models\Category::whereIn('id', \App\Models\Article::published()->ofType(\App\Models\Article::TYPE_ARTICLE)->select('category_id'))->orderBy('sort_order')->limit(8)->get(['name', 'slug'])->toArray()
     );
 
     $quick = [
@@ -52,7 +52,7 @@
                 <h3 class="section-eyebrow mb-4">{{ __('Categories') }}</h3>
                 <ul class="space-y-2.5 text-sm">
                     @forelse ($footerCategories as $category)
-                        <li><a href="{{ url('/category/'.$category["slug"]) }}" class="text-muted transition hover:text-ink">{{ $category["name"] }}</a></li>
+                        <li><a href="{{ url('/articles?category='.$category["slug"]) }}" class="text-muted transition hover:text-ink">{{ $category["name"] }}</a></li>
                     @empty
                         <li class="text-muted">—</li>
                     @endforelse

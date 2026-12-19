@@ -4,6 +4,7 @@ return [
     'per_feed' => 2,  // حداکثر از هر سایت
     'max_title' => 70,       // حداکثر طول عنوان انگلیسی
     'max_fa_title' => 85,    // حداکثر طول عنوان فارسی
+    'body_chars' => 3200,   // سقف طول متن گسترده‌ی هر خبر (خلاصه با لینک منبع، نه کپی کامل)
     'summary_chars' => 480,   // طول خلاصه‌ی هر خبر
     'min_summary' => 90,   // حداقل طول خلاصه (کاراکتر)
     'include' => [ /*prefer*/ 'interview', 'director', ' says', ' told ', 'creator', 'actor', 'voice actor',

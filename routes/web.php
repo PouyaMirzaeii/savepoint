@@ -52,3 +52,34 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/site.php';
+
+Route::get('/robots.txt', function () {
+    $lines = [
+        'User-agent: *',
+        'Disallow: /admin',
+        'Disallow: /profile',
+        'Disallow: /dashboard',
+        'Disallow: /login',
+        'Disallow: /register',
+        'Disallow: /search',
+        'Disallow: /community/new',
+        '',
+        'Sitemap: '.url('/sitemap.xml'),
+    ];
+
+    return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+})->name('robots');
+
+Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class)->name('sitemap');
+
+Route::middleware('auth')->group(function () {
+    Route::put('/contact/{message}', [\App\Http\Controllers\ContactController::class, 'update'])->name('contact.update');
+    Route::delete('/contact/{message}', [\App\Http\Controllers\ContactController::class, 'destroy'])->name('contact.destroy');
+});
+
+Route::middleware(['auth', 'verified', \App\Http\Middleware\EnsureStaff::class])
+    ->prefix('admin')->name('admin.')->group(function () {
+        Route::get('messages', [\App\Http\Controllers\Admin\MessageController::class, 'index'])->name('messages.index');
+        Route::get('messages/{message}', [\App\Http\Controllers\Admin\MessageController::class, 'show'])->name('messages.show');
+        Route::post('messages/{message}/reply', [\App\Http\Controllers\Admin\MessageController::class, 'reply'])->name('messages.reply');
+    });

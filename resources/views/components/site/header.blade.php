@@ -1,10 +1,9 @@
 @php
     $links = [
         ['label' => __('Home'), 'href' => route('home'), 'active' => request()->routeIs('home')],
-        ['label' => __('Articles'), 'href' => url('/articles'), 'active' => request()->is('articles*')],
+        ['label' => __('Articles'), 'href' => url('/articles'), 'active' => request()->is('articles*') && ($navType ?? 'article') !== 'news'],
         ['label' => __('Reviews'), 'href' => url('/reviews'), 'active' => request()->is('reviews*')],
-        ['label' => __('Games'), 'href' => url('/games'), 'active' => request()->is('games*')],
-        ['label' => __('Gaming News'), 'href' => url('/news'), 'active' => request()->is('news*')],
+        ['label' => __('Gaming News'), 'href' => url('/news'), 'active' => request()->is('news*') || (request()->is('articles/*') && ($navType ?? '') === 'news')],
         ['label' => __('Community'), 'href' => url('/community'), 'active' => request()->is('community*')],
         ['label' => __('Polls'), 'href' => url('/polls'), 'active' => request()->is('polls*')],
         ['label' => __('About Us'), 'href' => url('/about'), 'active' => request()->is('about*')],
@@ -84,6 +83,12 @@
                             </a>
                             @if (auth()->user()->canAccessDashboard())
                             <a href="{{ route('admin.articles.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">{{ __('Manage articles') }}</a>
+                            <a href="{{ route('admin.polls.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">{{ __('Manage polls') }}</a>
+                            @php $pendingMessages = \App\Models\ContactMessage::whereNull('replied_at')->count(); @endphp
+                            <a href="{{ route('admin.messages.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">
+                                {{ __('Message inbox') }}
+                                @if ($pendingMessages > 0)<span class="ms-auto rounded-full bg-accent px-2 text-[10px] font-semibold text-white">{{ $pendingMessages }}</span>@endif
+                            </a>
                             @endif
                             <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">
                                 <i data-lucide="settings" class="h-4 w-4 text-muted"></i>{{ __('Profile') }}

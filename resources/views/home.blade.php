@@ -45,6 +45,8 @@
         </div>
     </section>
 
+    @include('home._hero-slider', ['slides' => $slides])
+
     {{-- Latest articles --}}
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="flex items-end justify-between">
@@ -97,7 +99,8 @@
 
     {{-- Games --}}
     @if ($games->isNotEmpty())
-        <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        @if (false) {{-- بخش بازی‌ها؛ از صفحه‌ی خانه برداشته شد، کد سر جایش است --}}
+<section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
             <div class="flex items-end justify-between">
                 <h2 class="font-display text-2xl font-bold">{{ __('Games we cover') }}</h2>
                 <a href="{{ route('games') }}" class="view-all">{{ __('View all') }}</a>
@@ -116,5 +119,6 @@
                 @endforeach
             </div>
         </section>
+@endif
     @endif
 </x-app-layout>

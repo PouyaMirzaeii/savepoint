@@ -29,7 +29,7 @@ class FetchNewsCovers extends Command
             ->filter(function ($a) { /*valid*/
                 if (! $a->cover_image) return true;
                 $p = Storage::disk('public')->path($a->cover_image);
-                return ! is_file($p) || filesize($p) < 5000 || (@getimagesize($p)[0] ?? 0) < 600;
+                return ! is_file($p) || filesize($p) < 5000 || (@getimagesize($p)[0] ?? 0) < 1000;
             });
 
         $this->info("بی‌عکس: {$items->count()}");
@@ -43,6 +43,10 @@ class FetchNewsCovers extends Command
             } catch (\Throwable $e) { $this->warn("دانلود نشد: {$a->title}"); continue; }
 
             if (! $r->ok() || strlen($r->body()) < 5000) { $this->warn("عکس خراب ({$r->status()}): {$a->title} | {$img}"); continue; }
+
+            $nw = (int) (@getimagesizefromstring($r->body())[0] ?? 0);
+            $ow = $a->cover_image ? (int) (@getimagesize(Storage::disk('public')->path($a->cover_image))[0] ?? 0) : 0;
+            if ($nw <= $ow) { $this->line("بزرگ‌تر نبود: {$a->title}"); continue; }
 
             $type = strtolower($r->header('Content-Type') ?? '');
             $ext = str_contains($type, 'png') ? 'png' : (str_contains($type, 'webp') ? 'webp' : 'jpg');

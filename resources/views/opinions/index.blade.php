@@ -144,7 +144,7 @@
                                 <img src="{{ asset('storage/'.$cover) }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
                             @endif
                         </span>
-                        <span class="block p-3 text-xs font-bold leading-6" dir="auto">{{ $article->title }}</span>
+                        <span class="block p-3 text-xs font-bold leading-6" dir="{{ \App\Support\Bidi::dir($article->title) }}">{{ \App\Support\Bidi::isolate($article->title) }}</span>
                     </a>
                 @endforeach
             </div>

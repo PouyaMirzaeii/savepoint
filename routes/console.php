@@ -8,4 +8,5 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 \Illuminate\Support\Facades\Schedule::command('news:fetch --limit=1')->hourly()->withoutOverlapping();
+\Illuminate\Support\Facades\Schedule::command('news:expand --limit=2')->hourly()->withoutOverlapping();
 \Illuminate\Support\Facades\Schedule::command('news:covers')->hourly()->withoutOverlapping();
