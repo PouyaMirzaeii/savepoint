@@ -131,6 +131,29 @@
         </div>
     @endif
 
+    @if ($openPolls->isNotEmpty() || $archivedPolls->isNotEmpty())
+        <section class="mt-12" x-show="game === 'all'">
+            <h2 class="text-center font-display text-xl font-bold">نظرسنجی‌ها</h2>
+
+            @if ($openPolls->isNotEmpty())
+                <div class="mx-auto mt-6 max-w-2xl space-y-5">
+                    @foreach ($openPolls as $poll)
+                        @include('polls._card', ['poll' => $poll, 'chosen' => $pollVotes[$poll->id] ?? null])
+                    @endforeach
+                </div>
+            @endif
+
+            @if ($archivedPolls->isNotEmpty())
+                <h3 class="mt-10 text-center text-sm font-semibold text-muted">نظرسنجی‌های پایان‌یافته</h3>
+                <div class="mx-auto mt-4 max-w-2xl space-y-5">
+                    @foreach ($archivedPolls as $poll)
+                        @include('polls._card', ['poll' => $poll, 'chosen' => $pollVotes[$poll->id] ?? null])
+                    @endforeach
+                </div>
+            @endif
+        </section>
+    @endif
+
     @if ($waiting->isNotEmpty())
         <section class="mt-12" x-show="game === 'all'">
             <h2 class="font-display text-xl">منتظر نظر تو</h2>

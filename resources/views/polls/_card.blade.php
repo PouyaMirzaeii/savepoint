@@ -34,6 +34,24 @@
                 </div>
             @endforeach
         </div>
+    @if ($open && $chosenId !== null && auth()->check())
+        <div x-data="{ change: false }" class="mt-5">
+            <button type="button" x-show="!change" @click="change = true" class="text-sm text-accent hover:underline">{{ __('Change vote') }}</button>
+            <form x-show="change" x-cloak method="POST" action="{{ route('polls.vote', $poll) }}" class="space-y-2">
+                @csrf
+                @foreach ($poll->options as $o)
+                    <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line p-3 text-sm transition hover:border-accent/60">
+                        <input type="radio" name="option_id" value="{{ $o->id }}" required @checked($chosenId === $o->id) class="text-accent focus:ring-accent">
+                        <span>{{ $o->label }}</span>
+                    </label>
+                @endforeach
+                <div class="flex items-center gap-4 pt-2">
+                    <button type="submit" class="btn-primary">{{ __('Update vote') }}</button>
+                    <button type="button" @click="change = false" class="text-sm text-muted hover:text-ink">{{ __('Cancel') }}</button>
+                </div>
+            </form>
+        </div>
+    @endif
     @elseif (auth()->check())
         <form method="POST" action="{{ route('polls.vote', $poll) }}" class="mt-5 space-y-2">
             @csrf

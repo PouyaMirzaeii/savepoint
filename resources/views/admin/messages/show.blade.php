@@ -16,6 +16,10 @@
                 <span dir="ltr">{{ $item->email }}</span> · {{ $item->created_at->translatedFormat('j F Y · H:i') }}
             </p>
             <p class="mt-5 whitespace-pre-line leading-8">{{ $item->message }}</p>
+            <form method="POST" action="{{ route('admin.messages.archive', $item) }}" class="mt-5">
+                @csrf
+                <button type="submit" class="text-sm text-muted hover:text-ink hover:underline">{{ $item->archived_at ? 'بازگردانی از آرشیو' : 'انتقال به آرشیو' }}</button>
+            </form>
         </article>
 
         <section class="panel mt-6 p-7">

@@ -37,8 +37,20 @@ class PollController extends Controller
         $data = $request->validate(['option_id' => ['required', 'integer']]);
         $option = $poll->options()->whereKey($data['option_id'])->firstOrFail();
 
-        if ($poll->hasVoted($user)) {
-            return back()->with('toast', ['type' => 'info', 'message' => __('You have already voted.')]);
+        $existing = PollVote::where('poll_id', $poll->id)->where('user_id', $user->id)->first();
+
+        if ($existing) {
+            if ((int) $existing->poll_option_id === (int) $option->id) {
+                return back()->with('toast', ['type' => 'info', 'message' => __('You have already voted.')]);
+            }
+
+            DB::transaction(function () use ($existing, $option) {
+                PollOption::whereKey($existing->poll_option_id)->where('votes_count', '>', 0)->toBase()->decrement('votes_count');
+                PollOption::whereKey($option->id)->toBase()->increment('votes_count');
+                $existing->forceFill(['poll_option_id' => $option->id])->save();
+            });
+
+            return back()->with('toast', ['type' => 'success', 'message' => __('Your vote was changed.')]);
         }
 
         try {

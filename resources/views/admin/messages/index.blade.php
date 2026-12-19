@@ -3,7 +3,7 @@
         <h1 class="font-display text-3xl font-bold">صندوق پیام‌ها</h1>
 
         <div class="mt-6 flex flex-wrap gap-2 text-sm">
-            @foreach (['pending' => 'منتظر پاسخ', 'answered' => 'پاسخ‌داده‌شده', 'all' => 'همه'] as $key => $label)
+            @foreach (['pending' => 'منتظر پاسخ', 'answered' => 'پاسخ‌داده‌شده', 'all' => 'همه', 'archived' => 'آرشیو'] as $key => $label)
                 <a href="{{ route('admin.messages.index', ['status' => $key]) }}"
                    class="rounded-full border px-4 py-1.5 {{ $status === $key ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:text-ink' }}">
                     {{ $label }} <span class="opacity-70">{{ $counts[$key] }}</span>
@@ -45,6 +45,10 @@
                             </td>
                             <td class="px-4 py-3">
                                 <a href="{{ route('admin.messages.show', $m) }}" class="text-accent hover:underline">مشاهده و پاسخ</a>
+                                <form method="POST" action="{{ route('admin.messages.archive', $m) }}" class="ms-3 inline">
+                                    @csrf
+                                    <button type="submit" class="text-muted hover:text-ink hover:underline">{{ $m->archived_at ? 'بازگردانی' : 'آرشیو' }}</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

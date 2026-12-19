@@ -84,7 +84,7 @@
                             @if (auth()->user()->canAccessDashboard())
                             <a href="{{ route('admin.articles.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">{{ __('Manage articles') }}</a>
                             <a href="{{ route('admin.polls.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">{{ __('Manage polls') }}</a>
-                            @php $pendingMessages = \App\Models\ContactMessage::whereNull('replied_at')->count(); @endphp
+                            @php $pendingMessages = \App\Models\ContactMessage::whereNull('replied_at')->whereNull('archived_at')->count(); @endphp
                             <a href="{{ route('admin.messages.index') }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-ink transition hover:bg-surface-2">
                                 {{ __('Message inbox') }}
                                 @if ($pendingMessages > 0)<span class="ms-auto rounded-full bg-accent px-2 text-[10px] font-semibold text-white">{{ $pendingMessages }}</span>@endif

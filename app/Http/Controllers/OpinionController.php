@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Comment;
+use App\Models\Poll;
+use App\Models\PollVote;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class OpinionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $all = Comment::approved()
             ->whereHas('article', fn ($q) => $q->published())
@@ -53,8 +56,19 @@ class OpinionController extends Controller
             ->limit(4)
             ->get();
 
+        $openPolls = Poll::open()->with('options')->latest()->get();
+        $archivedPolls = Poll::archived()->where('votes_count', '>', 0)->with('options')->latest()->limit(4)->get();
+        $pollVotes = $request->user()
+            ? PollVote::where('user_id', $request->user()->id)
+                ->whereIn('poll_id', $openPolls->pluck('id')->merge($archivedPolls->pluck('id')))
+                ->pluck('poll_option_id', 'poll_id')
+            : collect();
+
         return view('opinions.index', [
             'groups' => $groups,
+            'openPolls' => $openPolls,
+            'archivedPolls' => $archivedPolls,
+            'pollVotes' => $pollVotes,
             'replies' => $replies,
             'waiting' => $waiting,
             'total' => $groups->sum('count'),

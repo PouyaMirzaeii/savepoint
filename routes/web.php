@@ -82,4 +82,5 @@ Route::middleware(['auth', 'verified', \App\Http\Middleware\EnsureStaff::class])
         Route::get('messages', [\App\Http\Controllers\Admin\MessageController::class, 'index'])->name('messages.index');
         Route::get('messages/{message}', [\App\Http\Controllers\Admin\MessageController::class, 'show'])->name('messages.show');
         Route::post('messages/{message}/reply', [\App\Http\Controllers\Admin\MessageController::class, 'reply'])->name('messages.reply');
+        Route::post('messages/{message}/archive', [\App\Http\Controllers\Admin\MessageController::class, 'archive'])->name('messages.archive');
     });
