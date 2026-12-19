@@ -17,11 +17,11 @@
 
 ## فناوری‌ها
 
-Laravel 13 · PHP 8.4 · Blade · Alpine.js · Tailwind CSS · Vite · MariaDB
+Laravel 13 · PHP 8.3+ · Blade · Alpine.js · Tailwind CSS · Vite · MariaDB
 
 ## نصب و اجرا
 
-دستورها در [README.md](README.md) بخش Getting started آمده است. نیازمندی‌ها: PHP 8.4+، Composer، Node.js 20+ و MariaDB/MySQL.
+دستورها در [README.md](README.md) بخش Getting started آمده است. نیازمندی‌ها: PHP 8.3+، Composer، Node.js 20+ و MariaDB/MySQL.
 
 > قبل از اجرای `php artisan db:seed` از دیتابیس بکاپ بگیرید؛ سیدرها متن مقاله‌ها را بازنویسی می‌کنند.
 

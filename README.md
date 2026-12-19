@@ -38,7 +38,7 @@ A Persian-language **game magazine** built with Laravel: long-form articles, gam
 
 ## Tech stack
 
-Laravel 13 · PHP 8.4 · Blade · Alpine.js · Tailwind CSS 3 · Vite · MariaDB/MySQL
+Laravel 13 · PHP 8.3+ · Blade · Alpine.js · Tailwind CSS 3 · Vite · MariaDB/MySQL
 
 ## Requirements
 
@@ -239,7 +239,7 @@ erDiagram
 
 ## Getting started
 
-Requirements: PHP 8.4+, Composer, Node.js 20+, MariaDB or MySQL.
+Requirements: PHP 8.3+, Composer, Node.js 20+, MariaDB or MySQL.
 
 ```bash
 git clone https://github.com/PouyaMirzaeii/savepoint.git
